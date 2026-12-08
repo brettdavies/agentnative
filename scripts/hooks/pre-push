@@ -40,7 +40,12 @@
 #   7. generate-pack-readme   — drift check on styles/<Pack>/README.md
 #                             against the pack's *.yml (refuses push if
 #                             a pack YAML changed without rerunning the
-#                             generator).
+#                             generator). Skipped with a warning when
+#                             no pack file under styles/ is tracked, as
+#                             on main and on a release/* tree, where the
+#                             packs are guarded out; vale-synced packages
+#                             left in styles/ are gitignored and do not
+#                             count.
 #   8. shellcheck             — lints every tracked `*.sh` plus everything
 #                             under scripts/hooks/ at --severity=warning.
 #                             Catches real bugs (unused vars, quoting,
@@ -174,7 +179,11 @@ echo "==> Checking release-branch semver (no-op on non-release branches)"
 scripts/check-release-version.sh
 
 echo "==> Checking pack-README drift (would any styles/<Pack>/README.md regenerate differently?)"
-bun scripts/generate-pack-readme.mjs --check </dev/null
+if [ -z "$(git ls-files -- styles)" ]; then
+  echo "    WARN: no tracked pack files under styles/. This is normal on main and release/* trees; the packs are dev-only. Skipping."
+else
+  bun scripts/generate-pack-readme.mjs --check </dev/null
+fi
 
 # Shell-script linting — severity threshold "warning" catches real bugs
 # (unused vars, quoting issues, missing exits) while ignoring info/style
