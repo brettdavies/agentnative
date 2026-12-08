@@ -101,8 +101,9 @@ Directly load-bearing solutions for this repo's governance model:
 - `calver-changelog-as-committed-artifact`: CHANGELOG.md is the source of truth for spec evolution; generated from
   PR-body `## Changelog` sections.
 
-**After writing to `docs/solutions/`** (e.g., via `/compound`), publish with `sd-commit-doc`, never a hand commit in the
-shared clone. Write the commit message to a file under `/tmp`, then name each doc relative to the corpus root:
+**After writing to `docs/solutions/`** (e.g., via `/compound-engineering:ce-compound`), publish with `sd-commit-doc`,
+never a hand commit in the shared clone. Write the commit message to a file under `/tmp`, then name each doc relative to
+the corpus root:
 
 ```bash
 sd-commit-doc <msg-file> <category>/<slug>.md
