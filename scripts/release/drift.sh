@@ -183,8 +183,8 @@ resolve_anchor() {
   fi
   # `git log --grep` searches the whole message, so a body that quotes a
   # release line would match; filter on the subject line itself.
-  subject_commit=$(git log --format='%H %s' "$HEAD_REF" 2>/dev/null \
-    | grep -E -m1 '^[0-9a-f]+ release(: | v?[0-9])' | cut -d' ' -f1 || true)
+  subject_commit=$(grep -E -m1 '^[0-9a-f]+ release(: | v?[0-9])' \
+    < <(git log --format='%H %s' "$HEAD_REF" 2>/dev/null) | cut -d' ' -f1 || true)
   if [[ -n "$subject_commit" ]]; then
     ANCHOR="$subject_commit"
     ANCHOR_HOW="release commit $(git log -1 --format='%h %s' "$subject_commit")"
