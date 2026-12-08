@@ -22,7 +22,7 @@ set -euo pipefail
 branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '')"
 case "$branch" in
   release/*) ;;
-  *) exit 0 ;;  # not a release branch — nothing to verify here
+  *) exit 0 ;; # not a release branch — nothing to verify here
 esac
 
 cd "$(git rev-parse --show-toplevel)"
@@ -40,7 +40,7 @@ if [ ! -f VERSION ]; then
   exit 1
 fi
 
-new_version="$(tr -d '[:space:]' < VERSION)"
+new_version="$(tr -d '[:space:]' <VERSION)"
 if ! [[ "$new_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "check-release-version: ERROR — VERSION '$new_version' is not X.Y.Z (three non-negative integers)" >&2
   exit 1
@@ -65,9 +65,12 @@ fi
 if [ -n "$old_version" ] && [ "$new_version" != "$old_version" ]; then
   IFS='.' read -r nmaj nmin npatch <<<"$new_version"
   IFS='.' read -r omaj omin opatch <<<"$old_version"
-  if   [ "$nmaj" -gt "$omaj" ]; then :
-  elif [ "$nmaj" -eq "$omaj" ] && [ "$nmin" -gt "$omin" ]; then :
-  elif [ "$nmaj" -eq "$omaj" ] && [ "$nmin" -eq "$omin" ] && [ "$npatch" -gt "$opatch" ]; then :
+  if [ "$nmaj" -gt "$omaj" ]; then
+    :
+  elif [ "$nmaj" -eq "$omaj" ] && [ "$nmin" -gt "$omin" ]; then
+    :
+  elif [ "$nmaj" -eq "$omaj" ] && [ "$nmin" -eq "$omin" ] && [ "$npatch" -gt "$opatch" ]; then
+    :
   else
     echo "check-release-version: ERROR — VERSION on release branch ($new_version) must be strictly greater than origin/main ($old_version)" >&2
     exit 1
