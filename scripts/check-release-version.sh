@@ -51,7 +51,7 @@ fi
 old_version="$(git show origin/main:VERSION 2>/dev/null | tr -d '[:space:]' || true)"
 
 principles_changed=0
-if git diff --name-only origin/main...HEAD -- 'principles/p*-*.md' 2>/dev/null | grep -q .; then
+if grep -q . < <(git diff --name-only origin/main...HEAD -- 'principles/p*-*.md' 2>/dev/null); then
   principles_changed=1
 fi
 
