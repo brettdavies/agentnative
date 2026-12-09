@@ -118,8 +118,9 @@ cd "$(git rev-parse --show-toplevel)"
 # diff-index trusts the index's cached file stats, so a file rewritten
 # with identical bytes reads as changed until the index is refreshed.
 # With -q and --unmerged the refresh exits 0 even when files differ or
-# are unmerged, so the test below gives the verdict.
-git update-index -q --unmerged --refresh
+# are unmerged. It still fails, silently, when another process holds the
+# index lock; the test below gives the verdict either way.
+git update-index -q --unmerged --refresh || true
 if ! git diff-index --quiet HEAD --; then
   echo "FAILED: working tree has uncommitted changes to tracked files." >&2
   echo "        pre-push checks scan the working tree; only committed" >&2
