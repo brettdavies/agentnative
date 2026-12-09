@@ -114,6 +114,12 @@ cd "$(git rev-parse --show-toplevel)"
 # pass. Better to fail loudly here than to ship unsanitized commits
 # under a green gate. Untracked files are OK (vale-synced packs and the
 # like).
+#
+# diff-index trusts the index's cached file stats, so a file rewritten
+# with identical bytes reads as changed until the index is refreshed.
+# With -q and --unmerged the refresh exits 0 even when files differ or
+# are unmerged, so the test below gives the verdict.
+git update-index -q --unmerged --refresh
 if ! git diff-index --quiet HEAD --; then
   echo "FAILED: working tree has uncommitted changes to tracked files." >&2
   echo "        pre-push checks scan the working tree; only committed" >&2
