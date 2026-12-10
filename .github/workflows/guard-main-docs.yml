@@ -25,4 +25,4 @@ jobs:
   guard-docs:
     uses: brettdavies/.github/.github/workflows/guard-main-docs.yml@main
     with:
-      extra_paths: 'styles/,.vale.ini,scripts/prose-check.sh'
+      extra_paths: 'styles/,.vale.ini,scripts/prose-check.sh,scripts/test-prose-check.mjs,scripts/__fixtures__/prose-check/'

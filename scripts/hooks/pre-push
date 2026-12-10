@@ -223,8 +223,9 @@ echo "==> Running prose-check (Vale + LanguageTool)"
 # tooling — present on `dev`, absent on `main`. When the hook runs against a
 # branch missing any of those (e.g. someone pushing from `main` directly), warn
 # and skip rather than fail; contributor work always happens on `dev` where the
-# stack is present.
-if [ ! -d styles ] || [ ! -f .vale.ini ] || [ ! -x scripts/prose-check.sh ]; then
+# stack is present. styles/ counts only when a pack file under it is tracked;
+# vale-synced packages left in styles/ are gitignored.
+if [ -z "$(git ls-files -- styles)" ] || [ ! -f .vale.ini ] || [ ! -x scripts/prose-check.sh ]; then
   echo "    WARN: prose-check stack absent (styles/, .vale.ini, scripts/prose-check.sh)."
   echo "          This is normal on main; the stack is dev-only tooling. Skipping."
 else
