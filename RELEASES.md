@@ -44,7 +44,8 @@ PR. The `guard-main-docs` workflow blocks them from `main` PRs regardless. The e
 
 - Engineering docs: `docs/architecture/`, `docs/brainstorms/`, `docs/ideation/`, `docs/plans/`, `docs/research/`,
   `docs/reviews/`, `docs/solutions/`, and anything under `.context/`.
-- Prose-check stack: `styles/`, `.vale.ini`, `scripts/prose-check.sh`.
+- Prose-check stack: `styles/`, `.vale.ini`, `scripts/prose-check.sh`, and the packs' regression tests
+  `scripts/test-prose-check.mjs` and `scripts/__fixtures__/prose-check/`.
 
 The full set is what `scripts/release/guarded-paths.sh` prints: the reusable workflow's base list plus this repo's
 `extra_paths` in `.github/workflows/guard-main-docs.yml`. Registering a path there is the only edit a new guarded path
@@ -162,8 +163,9 @@ git add -A
 git diff --cached --name-only origin/dev | grep -Ev "$GUARDED" \
   | grep -Ev '^(VERSION|CHANGELOG\.md)$' \
   && echo "unexpected delta above; investigate" || echo "(clean: only intended deltas)"
-#    B: no guarded path in the release tree.
-git diff --cached --name-only origin/main | grep -E "$GUARDED" \
+#    B: no guarded path in the release tree. A deletion passes, as it does in the guard:
+#       it removes a path from main that was registered after reaching it.
+git diff --cached --diff-filter=d --name-only origin/main | grep -E "$GUARDED" \
   && echo "LEAKED a guarded path: reset and redo" || echo "(no guarded paths)"
 #    D: what this release ADDS to main. The leak check screens against the registered
 #       set, so it is blind to a category nobody registered yet. Every docs/ entry and
