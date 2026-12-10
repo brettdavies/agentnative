@@ -168,8 +168,8 @@ git diff --cached --name-only origin/dev | grep -Ev "$GUARDED" \
 git diff --cached --diff-filter=d --name-only origin/main | grep -E "$GUARDED" \
   && echo "LEAKED a guarded path: reset and redo" || echo "(no guarded paths)"
 #    D: what this release ADDS to main. The leak check screens against the registered
-#       set, so it is blind to a category nobody registered yet. Every docs/ entry and
-#       every added markdown file needs a reason to ship, or it needs registering in the
+#       set, so it is blind to a category nobody registered yet. Each entry under docs/
+#       and every added markdown file needs a reason to ship, or it needs registering in the
 #       workflow's extra_paths and removing from the branch.
 git diff --cached --diff-filter=A --name-only origin/main | grep -E '(^docs/|\.md$)' | grep -Ev "$GUARDED" || echo "(none unguarded)"
 
